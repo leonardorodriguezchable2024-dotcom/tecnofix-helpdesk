@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TecnoFix Help Desk</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+color:#333;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo i{
+font-size:40px;
+}
+
+#modoOscuro{
+background:white;
+color:#0d6efd;
+border:none;
+width:45px;
+height:45px;
+border-radius:50%;
+cursor:pointer;
+font-size:18px;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+textarea{
+resize:none;
+height:100px;
+}
+
+button{
+background:#0d6efd;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#084298;
+}
+
+.oculto{
+display:none;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+
+.stat{
+background:white;
+padding:20px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.stat h2{
+color:#0d6efd;
+font-size:35px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th{
+background:#0d6efd;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+footer{
+background:#0d6efd;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<i class="fas fa-laptop-medical"></i>
+
+<div>
+
+<h1>TecnoFix Help Desk</h1>
+
+<p>Mesa de Ayuda y Soporte Técnico</p>
+
+</div>
+
+</div>
+
+<button id="modoOscuro">
+
+<i class="fas fa-moon"></i>
+
+</button>
+
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+
+<section id="login">
+
+<div class="card">
+
+<h2>Iniciar Sesión</h2>
+
+<input
+type="text"
+id="usuarioLogin"
+placeholder="Usuario">
+
+<input
+type="password"
+id="passwordLogin"
+placeholder="Contraseña">
+
+<select id="tipoUsuario">
+
+<option value="usuario">
+Usuario
+</option>
+
+<option value="tecnico">
+Técnico
+</option>
+
+</select>
+
+<button id="btnLogin">
+
+Ingresar
+
+</button>
+
+</div>
+
+</section>
+
+<!-- PANEL USUARIO -->
+
+<section
+id="panelUsuario"
+class="oculto">
+
+<div class="card">
+
+<h2>
+
+Registrar Ticket
+
+</h2>
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre">
+
+<input
+type="text"
+id="area"
+placeholder="Área o Departamento">
+
+<input
+type="text"
+id="contacto"
+placeholder="Correo o Teléfono">
+
+<select id="problema">
+
+<option>Hardware</option>
+
+<option>Software</option>
+
+<option>Internet</option>
+
+<option>Impresora</option>
+
+<option>Red</option>
+
+<option>Cuenta</option>
+
+<option>Otro</option>
+
+</select>
+
+<textarea
+id="descripcion"
+placeholder="Describe el problema">
+</textarea>
+
+<select id="prioridad">
+
+<option>Baja</option>
+
+<option>Media</option>
+
+<option>Alta</option>
+
+<option>Urgente</option>
+
+</select>
+
+<input
+type="file"
+id="evidencia">
+
+<button id="crearTicket">
+
+Enviar Ticket
+
+</button>
+
+<div id="mensaje"></div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Mis Tickets
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Folio</th>
+
+<th>Problema</th>
+
+<th>Prioridad</th>
+
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaUsuario">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+<!-- PANEL TECNICO -->
+
+<section
+id="panelTecnico"
+class="oculto">
+
+<h2>Panel del Técnico</h2>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<div class="stat">
+<h2 id="totalTickets">0</h2>
+<p>Total Tickets</p>
+</div>
+
+<div class="stat">
+<h2 id="ticketsAbiertos">0</h2>
+<p>Abiertos</p>
+</div>
+
+<div class="stat">
+<h2 id="ticketsProceso">0</h2>
+<p>En Proceso</p>
+</div>
+
+<div class="stat">
+<h2 id="ticketsCerrados">0</h2>
+<p>Cerrados</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Folio</th>
+<th>Usuario</th>
+<th>Problema</th>
+<th>Prioridad</th>
+<th>Estado</th>
+<th>Técnico</th>
+<th>Diagnóstico</th>
+<th>Acción</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaTecnico">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+
+<div
+id="modalEditar"
+class="oculto">
+
+<div class="card">
+
+<h2>Actualizar Ticket</h2>
+
+<input
+type="text"
+id="tecnicoAsignado"
+placeholder="Nombre del técnico">
+
+<select id="estadoTicket">
+
+<option>Abierto</option>
+<option>En proceso</option>
+<option>Pendiente</option>
+<option>Resuelto</option>
+<option>Cerrado</option>
+
+</select>
+
+<textarea
+id="diagnostico"
+placeholder="Diagnóstico">
+</textarea>
+
+<textarea
+id="acciones"
+placeholder="Acciones realizadas">
+</textarea>
+
+<textarea
+id="solucion"
+placeholder="Solución final">
+</textarea>
+
+<button id="guardarCambios">
+
+Guardar Cambios
+
+</button>
+
+<button id="cancelarCambios">
+
+Cancelar
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>
+
+TecnoFix Help Desk © 2026
+
+</p>
+
+</footer>
+
+<script>
+
+let tickets = [
+
+{
+folio:"ST-001",
+usuario:"Laura Pérez",
+problema:"Internet",
+prioridad:"Alta",
+estado:"En proceso",
+tecnico:"Juan",
+diagnostico:"Falla de router"
+},
+
+{
+folio:"ST-002",
+usuario:"Carlos Ruiz",
+problema:"Impresora",
+prioridad:"Media",
+estado:"Abierto",
+tecnico:"María",
+diagnostico:"Sin revisar"
+},
+
+{
+folio:"ST-003",
+usuario:"Ana López",
+problema:"Hardware",
+prioridad:"Baja",
+estado:"Cerrado",
+tecnico:"Pedro",
+diagnostico:"Memoria llena"
+},
+
+{
+folio:"ST-004",
+usuario:"José Martínez",
+problema:"Cuenta",
+prioridad:"Alta",
+estado:"Resuelto",
+tecnico:"Luis",
+diagnostico:"Contraseña bloqueada"
+},
+
+{
+folio:"ST-005",
+usuario:"María Gómez",
+problema:"Software",
+prioridad:"Urgente",
+estado:"Pendiente",
+tecnico:"Carlos",
+diagnostico:"Error de sistema"
+}
+
+];
+
+let ticketActual = null;
+
+const btnLogin =
+document.getElementById("btnLogin");
+
+const login =
+document.getElementById("login");
+
+const panelUsuario =
+document.getElementById("panelUsuario");
+
+const panelTecnico =
+document.getElementById("panelTecnico");
+
+btnLogin.onclick = () => {
+
+const tipo =
+document.getElementById("tipoUsuario").value;
+
+login.classList.add("oculto");
+
+if(tipo === "usuario"){
+
+panelUsuario.classList.remove("oculto");
+
+}else{
+
+panelTecnico.classList.remove("oculto");
+
+}
+
+mostrarTickets();
+
+};// ===== CREAR TICKET =====
+
+document
+.getElementById("crearTicket")
+.onclick = () => {
+
+const nombre =
+document.getElementById("nombre").value;
+
+const problema =
+document.getElementById("problema").value;
+
+const prioridad =
+document.getElementById("prioridad").value;
+
+if(nombre === ""){
+
+alert("Ingresa tu nombre");
+
+return;
+
+}
+
+const folio =
+"ST-" +
+String(tickets.length + 1)
+.padStart(3,"0");
+
+tickets.push({
+
+folio:folio,
+
+usuario:nombre,
+
+problema:problema,
+
+prioridad:prioridad,
+
+estado:"Abierto",
+
+tecnico:"Sin asignar",
+
+diagnostico:"Pendiente"
+
+});
+
+document
+.getElementById("mensaje")
+.innerHTML =
+"✅ Ticket registrado correctamente. Folio: " +
+folio;
+
+guardarDatos();
+
+mostrarTickets();
+
+};
+
+// ===== MOSTRAR TICKETS =====
+
+function mostrarTickets(){
+
+mostrarUsuario();
+
+mostrarTecnico();
+
+actualizarDashboard();
+
+}
+
+function mostrarUsuario(){
+
+const tabla =
+document.getElementById("tablaUsuario");
+
+tabla.innerHTML = "";
+
+tickets.forEach(ticket=>{
+
+tabla.innerHTML += `
+
+<tr>
+
+<td>${ticket.folio}</td>
+
+<td>${ticket.problema}</td>
+
+<td>${ticket.prioridad}</td>
+
+<td>${ticket.estado}</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function mostrarTecnico(){
+
+const tabla =
+document.getElementById("tablaTecnico");
+
+tabla.innerHTML = "";
+
+tickets.forEach((ticket,index)=>{
+
+tabla.innerHTML += `
+
+<tr>
+
+<td>${ticket.folio}</td>
+
+<td>${ticket.usuario}</td>
+
+<td>${ticket.problema}</td>
+
+<td>${ticket.prioridad}</td>
+
+<td>${ticket.estado}</td>
+
+<td>${ticket.tecnico}</td>
+
+<td>${ticket.diagnostico}</td>
+
+<td>
+
+<button
+onclick="editarTicket(${index})">
+
+Editar
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+// ===== DASHBOARD =====
+
+function actualizarDashboard(){
+
+document
+.getElementById("totalTickets")
+.innerText =
+tickets.length;
+
+document
+.getElementById("ticketsAbiertos")
+.innerText =
+tickets.filter(
+t=>t.estado==="Abierto"
+).length;
+
+document
+.getElementById("ticketsProceso")
+.innerText =
+tickets.filter(
+t=>t.estado==="En proceso"
+).length;
+
+document
+.getElementById("ticketsCerrados")
+.innerText =
+tickets.filter(
+t=>t.estado==="Cerrado"
+).length;
+
+}
+
+// ===== EDITAR =====
+
+function editarTicket(indice){
+
+ticketActual = indice;
+
+document
+.getElementById("modalEditar")
+.classList.remove("oculto");
+
+}
+
+document
+.getElementById("guardarCambios")
+.onclick = () => {
+
+tickets[ticketActual].tecnico =
+document
+.getElementById("tecnicoAsignado")
+.value;
+
+tickets[ticketActual].estado =
+document
+.getElementById("estadoTicket")
+.value;
+
+tickets[ticketActual].diagnostico =
+document
+.getElementById("diagnostico")
+.value;
+
+guardarDatos();
+
+mostrarTickets();
+
+document
+.getElementById("modalEditar")
+.classList.add("oculto");
+
+};
+
+document
+.getElementById("cancelarCambios")
+.onclick = () => {
+
+document
+.getElementById("modalEditar")
+.classList.add("oculto");
+
+};
+
+// ===== LOCAL STORAGE =====
+
+function guardarDatos(){
+
+localStorage.setItem(
+"ticketsTecnofix",
+JSON.stringify(tickets)
+);
+
+}
+
+function cargarDatos(){
+
+const datos =
+localStorage.getItem(
+"ticketsTecnofix"
+);
+
+if(datos){
+
+tickets =
+JSON.parse(datos);
+
+}
+
+}
+
+cargarDatos();
+mostrarTickets();// ===== MODO OSCURO =====
+
+document
+.getElementById("modoOscuro")
+.onclick = () => {
+
+document.body.classList.toggle("dark");
+
+};
+
+// ===== ESTILOS MODO OSCURO =====
+
+const estilosDark = document.createElement("style");
+
+estilosDark.innerHTML = `
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .card,
+.dark table,
+.dark .stat{
+background:#2d2d2d;
+color:white;
+}
+
+.dark input,
+.dark select,
+.dark textarea{
+background:#3a3a3a;
+color:white;
+border:1px solid #666;
+}
+
+.dark td{
+border-color:#555;
+}
+
+.dark footer{
+background:#111;
+}
+
+.dark header{
+background:#111;
+}
+
+`;
+
+document.head.appendChild(estilosDark);
+
+// ===== INICIALIZAR =====
+
+mostrarTickets();
+
+</script>
+
+</div>
+
+</body>
+
+</html>
